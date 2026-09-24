@@ -13,6 +13,10 @@ BoilerSync scaffolds projects from templates and keeps template and project evol
 
 ## Core Workflow
 
+### Choosing the skills template
+
+The `openbase-community/templates#skills` template is for a skill or skill collection intended to be shared or distributed as its own repository. It is not the default for every new skill. For a private project-local skill, write `.agents/skills/<skill-name>/SKILL.md` directly in the existing project. Do not run BoilerSync, create template tracking or a separate repository, add installation/publishing instructions, or install the skill globally unless the user requests that scope. The general instruction to check applicable templates does not make this sharing template applicable to private local documentation.
+
 ```bash
 # Clone template source repo into local cache
 boilersync templates init https://github.com/your-org/your-templates.git
