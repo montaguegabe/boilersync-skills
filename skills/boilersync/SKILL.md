@@ -38,8 +38,9 @@ boilersync pull
 # Create a reviewable proposed pull without mutating the project
 boilersync pull-proposal create
 
-# Push committed project changes back to template source
+# See which project files differ from the raw template, then push chosen ones
 boilersync push
+boilersync push --files src/lib.rs --files docs/guide.md
 ```
 
 ## CLI Essentials
@@ -52,7 +53,7 @@ boilersync push
 - `boilersync pull-proposal create [--json] [--workspace-dir DIR]`: create a temp git repo containing proposed pull changes for review
 - `boilersync pull-proposal apply-file PROPOSAL_DIR PATH`: copy one proposed file into the current project
 - `boilersync pull-proposal apply-patch PATCH`: apply selected hunks from a saved patch
-- `boilersync push`: promote committed project changes back to template source
+- `boilersync push [--files PATH]... [--all] [--include-starter] [--json]`: compare the reverse-interpolated project with the raw template chain; with no selection it lists candidates, otherwise it writes the chosen files into the template checkouts under the cache (uncommitted) for review, commit and push with git. Deletions are never pushed; files whose template source uses block inheritance are refused
 - `boilersync templates init`: clone/register template source repos into local cache
 - `boilersync templates details TEMPLATE_REF [--json]`: inspect effective template inputs after inheritance is resolved
 
@@ -181,7 +182,7 @@ Template files with `.starter` in the extension are included in the initial boil
 - `cli.starter.py` → `cli.py` (generated once, then user-owned)
 - `README.starter.md` → `README.md` (user is expected to add more details to the README later)
 
-Files **without** `.starter` remain linked to the template. When you run `boilersync push`, modifications to these files can update the template.
+Files **without** `.starter` remain linked to the template: `boilersync diff` reports their drift and `boilersync push --all` pushes it. Starter-derived files are listed but skipped unless named with `--files` or included with `--include-starter`.
 
 ### `.boilersync`
 
